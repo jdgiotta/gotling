@@ -1,7 +1,8 @@
-/**
+/*
+*
 The MIT License (MIT)
 
-Copyright (c) 2015 ErikL
+# Copyright (c) 2015 ErikL
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -40,10 +41,9 @@ var l sync.Mutex
 // "public" synchronized channel for delivering feeder data
 var FeedChannel chan map[string]string
 
-//
 func NextFromFeeder() {
 
-	if data != nil && len(data) > 0 {
+	if len(data) > 0 {
 
 		// Push data into the FeedChannel
 		// fmt.Printf("Current index: %d of total size: %d\n", index, len(data))
@@ -68,7 +68,7 @@ func Csv(filename string, separator string) {
 	scanner := bufio.NewScanner(file)
 	var lines int = 0
 
-	data = make([]map[string]string, 0, 0)
+	data = make([]map[string]string, 0)
 
 	// Scan the first line, should contain headers.
 	scanner.Scan()

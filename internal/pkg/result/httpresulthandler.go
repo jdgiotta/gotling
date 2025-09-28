@@ -1,7 +1,8 @@
-/**
+/*
+*
 The MIT License (MIT)
 
-Copyright (c) 2015 ErikL
+# Copyright (c) 2015 ErikL
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,9 +27,10 @@ package result
 import (
 	"encoding/json"
 	"fmt"
+	"time"
+
 	"github.com/eriklupander/gotling/internal/pkg/runtime"
 	"github.com/eriklupander/gotling/internal/pkg/server"
-	"time"
 )
 
 /**
@@ -85,9 +87,8 @@ func AcceptResults(resChannel chan HttpReqResult) {
 		case msg := <-resChannel:
 			perSecondAggregatorChannel <- &msg
 			writeResult(&msg) // sync write result to file for later processing.
-			break
 		case <-time.After(100 * time.Microsecond):
-			break
+			return
 			//		default:
 			//			// This is troublesome. If too high, throughput is bad. Too low, CPU use goes up too much
 			//			// Using a sync channel kills performance

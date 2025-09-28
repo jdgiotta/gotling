@@ -1,7 +1,8 @@
-/**
+/*
+*
 The MIT License (MIT)
 
-Copyright (c) 2015 ErikL
+# Copyright (c) 2015 ErikL
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -68,7 +69,7 @@ func writeResult(httpResult *HttpReqResult) {
 	if err != nil {
 		panic(err)
 	}
-	_, err = w.WriteString(string(jsonString))
+	_, _ = w.WriteString(string(jsonString))
 	_, err = w.WriteString("|")
 
 	if err != nil {

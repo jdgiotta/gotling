@@ -1,7 +1,8 @@
-/**
+/*
+*
 The MIT License (MIT)
 
-Copyright (c) 2015 ErikL
+# Copyright (c) 2015 ErikL
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -28,7 +29,7 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"log"
 	"math/rand"
 	"net/http"
@@ -58,7 +59,7 @@ func DoHttpRequest(httpAction HttpAction, resultsChannel chan result.HttpReqResu
 		log.Printf("HTTP request failed: %s", err)
 	} else {
 		elapsed := time.Since(start)
-		responseBody, err := ioutil.ReadAll(resp.Body)
+		responseBody, err := io.ReadAll(resp.Body)
 		if err != nil {
 			//log.Fatal(err)
 			log.Printf("Reading HTTP response failed: %s\n", err)
@@ -239,10 +240,8 @@ func passResultIntoSessionMap(resultsArray []string, httpAction HttpAction, sess
 		switch httpAction.ResponseHandler.Index {
 		case testdef.FIRST:
 			sessionMap[httpAction.ResponseHandler.Variable] = resultsArray[0]
-			break
 		case testdef.LAST:
 			sessionMap[httpAction.ResponseHandler.Variable] = resultsArray[resultCount-1]
-			break
 		case testdef.RANDOM:
 			if resultCount > 1 {
 				rand.Seed(time.Now().UnixNano())
@@ -250,7 +249,6 @@ func passResultIntoSessionMap(resultsArray []string, httpAction HttpAction, sess
 			} else {
 				sessionMap[httpAction.ResponseHandler.Variable] = resultsArray[0]
 			}
-			break
 		}
 
 	} else {

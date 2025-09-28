@@ -1,7 +1,8 @@
-/**
+/*
+*
 The MIT License (MIT)
 
-Copyright (c) 2015 ErikL
+# Copyright (c) 2015 ErikL
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25,6 +26,11 @@ package main
 
 import (
 	"fmt"
+	"log"
+	"os"
+	"sync"
+	"time"
+
 	"github.com/eriklupander/gotling/internal/pkg/action"
 	"github.com/eriklupander/gotling/internal/pkg/feeder"
 	"github.com/eriklupander/gotling/internal/pkg/result"
@@ -32,11 +38,7 @@ import (
 	ws "github.com/eriklupander/gotling/internal/pkg/server"
 	"github.com/eriklupander/gotling/internal/pkg/testdef"
 	"gopkg.in/yaml.v2"
-	"io/ioutil"
-	"log"
-	"os"
-	"sync"
-	"time"
+
 	//"github.com/davecheney/profile"
 	"math/rand"
 	"strconv"
@@ -53,7 +55,7 @@ func main() {
 
 	runtime.SimulationStart = time.Now()
 	dir, _ := os.Getwd()
-	dat, _ := ioutil.ReadFile(dir + "/" + spec)
+	dat, _ := os.ReadFile(dir + "/" + spec)
 
 	var t testdef.TestDef
 	err := yaml.Unmarshal([]byte(dat), &t)
